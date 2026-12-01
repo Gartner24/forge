@@ -23,7 +23,7 @@ Every row names its **Source**. Before building a row, read that source; it is t
 | 8 | Release and install | Existing | existing |
 | 9 | MCP server | Slice 1 | in-progress |
 | 10 | Build tooling (justfile) | Slice 1 | planned |
-| 11 | Tests for SmeltForge and HearthForge | Slice 2 | planned |
+| 11 | Tests for SmeltForge and HearthForge | Slice 2 | done |
 | 12 | `forge sparkforge` subcommand | Slice 2 | planned |
 
 ## Existing (built before this workflow)
@@ -75,10 +75,15 @@ Source: `README.md` Quickstart, `docs/03-contributing.md` Building, empty `justf
 
 ## Slice 2: Fill the gaps
 
-### 11. Tests for SmeltForge and HearthForge
+### 11. Tests for SmeltForge and HearthForge · done
 Both modules have no test files; deploys and dev workspace provisioning are the riskiest paths with no coverage.
 **Done when:** deploy, rollback and env var handling, and add-dev and add-project validation each have tests that fail when the logic breaks.
-- [ ] Test it: `/test SmeltForge and HearthForge`
+- [x] Test it: `/test SmeltForge and HearthForge`
+   - [x] Deploy and rollback guards (`smeltforge/internal/deploy/engine_test.go`)
+   - [x] Env var set, get, list, unset (`smeltforge/cmd/env_test.go`)
+   - [x] add-project and add-dev validation (`core/cmd/hearthforge_test.go`)
+   - [x] Mutation check: 13 of 13 guards go red when broken
+Not covered: the Docker and Caddy paths (stop-start, blue-green, health check) need a Docker client fake; the `hearthforge/` daemon still has no tests.
 Source: code scan 2026-10-01 (0 test files in `smeltforge/`, `hearthforge/`)
 
 ### 12. `forge sparkforge` subcommand · needs a decision
