@@ -1,0 +1,5 @@
+build:
+    go build -o ../dist/penforge .
+
+test:
+    go test ./...

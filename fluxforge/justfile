@@ -1,0 +1,6 @@
+build:
+    go build -o ../dist/fluxcontroller ./cmd/fluxcontroller
+    go build -o ../dist/fluxagent ./cmd/fluxagent
+
+test:
+    go test ./...

@@ -1,0 +1,12 @@
+install_dir := env("FORGE_INSTALL_DIR", "/usr/local/bin")
+
+build:
+    go build -o ../dist/forge .
+
+test:
+    go test ./...
+
+# builds forge and installs it like install.sh does (sudo only when the dir is not writable)
+install: build
+    if [ -w "{{install_dir}}" ]; then install -m755 ../dist/forge "{{install_dir}}/forge"; else sudo install -m755 ../dist/forge "{{install_dir}}/forge"; fi
+    @echo "Installed {{install_dir}}/forge"

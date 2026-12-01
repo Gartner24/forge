@@ -22,9 +22,11 @@ Every row names its **Source**. Before building a row, read that source; it is t
 | 7 | HearthForge workspaces and SSH gateway | Existing | existing |
 | 8 | Release and install | Existing | existing |
 | 9 | MCP server | Slice 1 | in-progress |
-| 10 | Build tooling (justfile) | Slice 1 | planned |
+| 10 | Build tooling (justfile) | Slice 1 | done |
 | 11 | Tests for SmeltForge and HearthForge | Slice 2 | planned |
 | 12 | `forge sparkforge` subcommand | Slice 2 | planned |
+| 13 | Lint and format clean | Slice 2 | planned |
+| 14 | Secret values off the command line | Slice 2 | planned |
 
 ## Existing (built before this workflow)
 
@@ -67,10 +69,12 @@ A Python FastMCP sidecar that wraps the `forge` CLI so an AI agent can run Forge
 - [ ] Test it: `/test MCP server`
 Spec 0002 · code in `mcp-server/`. Source: `docs/specs/0002-mcp-server/`, TODOS.md TODO-003, 004, 005
 
-### 10. Build tooling (justfile)
+### 10. Build tooling (justfile) · done
 `README.md` and `docs/03-contributing.md` document `just build-all`, `just test-all` and per module targets, but `justfile` has been empty since it was added.
 **Done when:** every documented `just` target exists and runs, or the docs stop promising them.
-- [ ] Build it: `/develop build tooling`
+- [x] Build it: `/develop build tooling` (root `justfile` plus one per module; `golangci-lint` pinned in `.mise.toml`)
+- [x] Verify it: `/check verify build tooling` (ran build-all, test-all, lint, hearthforge/build-daemon, hearthforge/build-gateway; dry run only for fmt, core/install, release since they rewrite files, need sudo, or push tags)
+- [x] Test it: `/test build tooling` · skipped: a justfile has no logic to unit test; verify ran every target
 Source: `README.md` Quickstart, `docs/03-contributing.md` Building, empty `justfile`
 
 ## Slice 2: Fill the gaps
@@ -86,6 +90,18 @@ SparkForge commands exist only in the `sparkforge` binary; every other module is
 **Done when:** `forge sparkforge ...` works like the other modules, or the decision to keep it separate is recorded.
 - [ ] Design it (spec): `/architect forge sparkforge subcommand`
 Source: code scan 2026-10-01 (no `core/cmd/sparkforge.go`)
+
+### 13. Lint and format clean
+`just lint` now runs, and stops on 38 existing issues in `core` alone (mostly unchecked errors). `gofmt -l` lists 25 files that are not formatted.
+**Done when:** `just lint` and `gofmt -l` both report nothing for every Go module.
+- [ ] Build it: `/develop lint and format clean`
+Source: first `just lint` run, 2026-11-30
+
+### 14. Secret values off the command line · GA · needs a decision
+`forge secrets set <key> <value>` and `forge smeltforge env set` take the secret as an argument, so any local user can read it with `ps` while the command runs. The MCP server passes values the same way.
+**Done when:** secret values reach the CLI through stdin or a file, never through process arguments, and the MCP tools use that path.
+- [ ] Design it (spec): `/architect secret values off the command line`
+Source: security review of the MCP server commit, 2026-11-30
 
 ## Legend
 
