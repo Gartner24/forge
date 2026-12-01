@@ -18,7 +18,7 @@ Forge is a self-hosted infrastructure suite for solo developers and small teams 
 
 Forge ships an MCP server sidecar (`mcp-server/`) that lets AI agents (Claude, etc.)
 control your infrastructure via natural language. It wraps the `forge` CLI binary via
-subprocess and exposes all 7 modules as MCP tools over Streamable HTTPS.
+subprocess and exposes all 7 modules as MCP tools over Streamable HTTP (localhost only).
 
 ```bash
 # Start the MCP server (requires forge CLI installed on the host)
@@ -26,8 +26,8 @@ cd mcp-server
 docker compose up -d
 ```
 
-Connect Claude Code: add `https://localhost:8008/mcp` as an MCP server endpoint.
-See `mcp-server/` for full setup instructions.
+Connect Claude Code: `claude mcp add --transport http forge http://127.0.0.1:8008/mcp`.
+See [mcp-server/README.md](mcp-server/README.md) for setup, security and the userns-remap warning.
 
 ## Quickstart
 

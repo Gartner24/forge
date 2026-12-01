@@ -1,0 +1,30 @@
+# Forge MCP server. Linux VPS only (network_mode: host).
+#
+# SECURITY: port 8008 must be restricted to localhost before production use.
+# The server binds 127.0.0.1 by default (FORGE_MCP_HOST); if you change that,
+# run one of the following after starting the container:
+#   iptables: iptables -A INPUT -p tcp --dport 8008 ! -s 127.0.0.1 -j DROP
+#   ufw:      ufw deny in on any to any port 8008 && ufw allow in on lo to any port 8008
+# Docker network_mode: host means any open port is open on the host.
+#
+# USERNS-REMAP: if the Docker daemon runs with "userns-remap" in daemon.json,
+# network_mode: host fails ("cannot share the host's network namespace when
+# user namespaces are enabled"). userns_mode: host below opts this one container
+# out of the remap so it can start. Remove it only if your daemon has no userns-remap.
+services:
+  forge-mcp:
+    build: .
+    image: forge-mcp:latest
+    network_mode: host
+    userns_mode: host
+    restart: unless-stopped
+    environment:
+      FORGE_MCP_HOST: ${FORGE_MCP_HOST:-127.0.0.1}
+      FORGE_MCP_PORT: ${FORGE_MCP_PORT:-8008}
+    volumes:
+      # forge CLI from the host. The server exits at startup if it is missing.
+      - ${FORGE_BIN:-/usr/local/bin/forge}:/usr/local/bin/forge:ro
+      # forge state, module binaries and the MCP audit log (mcp-audit.log).
+      - ${FORGE_HOME:-~/.forge}:/root/.forge
+      # SmeltForge and HearthForge drive Docker on the host.
+      - /var/run/docker.sock:/var/run/docker.sock
