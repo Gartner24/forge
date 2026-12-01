@@ -35,7 +35,7 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`. Module reference do
 
 - Every CLI command is non interactive when `--output json` is passed: all required inputs are flags, never TTY prompts (the MCP server calls the CLI via subprocess).
 - Commands that run for minutes (PenForge scans) offer `--async` returning an id to poll.
-- Most module CLI commands live in `core/cmd/<module>.go`; `core/cmd/penforge.go` delegates to the `penforge` binary with `DisableFlagParsing`. SparkForge commands live only in `sparkforge/cmd/` (no `forge sparkforge` wrapper yet).
+- Most module CLI commands live in `core/cmd/<module>.go`; `core/cmd/penforge.go` and `core/cmd/sparkforge.go` delegate to their module binaries via `delegateTo()` with `DisableFlagParsing`.
 - HearthForge is split: `hearthforge/main.go` is the daemon, its CLI is in `core/cmd/hearthforge.go`.
 - Go `internal` packages can't be tested from another module: put `_test.go` files inside the package.
 - Guard `json.Unmarshal` with `len(data) == 0` when reading state files that may not exist yet.

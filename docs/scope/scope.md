@@ -4,6 +4,7 @@ A self hosted infrastructure suite (mesh, deploys, monitoring, notifications, de
 
 **Build approach:** Tracer Bullet (each feature built end to end through CLI, module and docs before the next).
 **Workflow:** Beta (after `/develop`: `/check verify`, then `/test`). Secrets, RBAC and network features carry `· GA`.
+**Source of truth:** scope
 
 _These are recommendations to keep your build orderly, not requirements. Skip anything that does not fit. You decide when a feature is `done`._
 
@@ -24,7 +25,7 @@ Every row names its **Source**. Before building a row, read that source; it is t
 | 9 | MCP server | Slice 1 | in-progress |
 | 10 | Build tooling (justfile) | Slice 1 | planned |
 | 11 | Tests for SmeltForge and HearthForge | Slice 2 | planned |
-| 12 | `forge sparkforge` subcommand | Slice 2 | planned |
+| 12 | `forge sparkforge` subcommand | Slice 2 | done |
 
 ## Existing (built before this workflow)
 
@@ -81,10 +82,13 @@ Both modules have no test files; deploys and dev workspace provisioning are the 
 - [ ] Test it: `/test SmeltForge and HearthForge`
 Source: code scan 2026-10-01 (0 test files in `smeltforge/`, `hearthforge/`)
 
-### 12. `forge sparkforge` subcommand · needs a decision
+### 12. `forge sparkforge` subcommand · done
 SparkForge commands exist only in the `sparkforge` binary; every other module is reachable through `forge <module>`.
 **Done when:** `forge sparkforge ...` works like the other modules, or the decision to keep it separate is recorded.
-- [ ] Design it (spec): `/architect forge sparkforge subcommand`
+- [x] Design it: owner decided 2026-11-30 to delegate like PenForge (passthrough to the `sparkforge` binary), no spec needed
+- [x] Build it: `/develop forge sparkforge subcommand` (`core/cmd/sparkforge.go`, shared `delegateTo()` in `core/cmd/penforge.go`)
+- [x] Verify it: `/check verify forge sparkforge subcommand` (built binaries, temp HOME: help and flags pass through, `channel list --output json` works, exit codes pass through, missing binary errors, `forge penforge` still delegates)
+- [x] Test it: `/test forge sparkforge subcommand` (`core/cmd/sparkforge_test.go`, 4 of 4 mutants red)
 Source: code scan 2026-10-01 (no `core/cmd/sparkforge.go`)
 
 ## Legend
