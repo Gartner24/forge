@@ -1,0 +1,12 @@
+build: build-daemon build-gateway
+
+build-daemon:
+    go build -o ../dist/hearthforge .
+
+build-gateway:
+    cargo build --release --manifest-path ../gateway/Cargo.toml
+    cp ../gateway/target/release/forge-gateway ../dist/forge-gateway
+
+test:
+    go test ./...
+    cargo test --manifest-path ../gateway/Cargo.toml

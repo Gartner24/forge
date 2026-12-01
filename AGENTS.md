@@ -18,14 +18,16 @@ Tracer Bullet (each feature built end to end through CLI, module and docs before
 ## Commands
 
 ```bash
-mise install                                   # pinned Go, Rust, Just
+mise install                                   # pinned Go, Rust, Just, golangci-lint
+just build-all                                 # every binary into dist/ (just <module>/build for one)
+just test-all                                  # Go tests for every module plus the Rust gateway
+just lint                                      # golangci-lint per module
 go -C core build ./...                         # build one module (repeat per module dir)
 go -C core test ./...                          # test one module; release CI runs this for core
 cargo build --manifest-path gateway/Cargo.toml # Rust SSH gateway
 ```
 
-`justfile` is empty: the `just build-all` / `just test-all` targets in `README.md` and
-`docs/03-contributing.md` do not exist yet (scope row tracks it).
+`just lint` does not pass yet (38 existing issues in `core`); scope row 13 tracks it.
 
 ## Specs
 
