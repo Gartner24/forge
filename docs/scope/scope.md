@@ -55,16 +55,18 @@ GitHub release for core (linux amd64 and arm64) and `install.sh`. code in `.gith
 ## Slice 1: Make it usable by an agent
 
 ### 9. MCP server · in-progress · GA
-A Python FastMCP sidecar that wraps the `forge` CLI so an AI agent can run Forge. Only the 8 core tools exist.
+A Python FastMCP sidecar that wraps the `forge` CLI so an AI agent can run Forge. 61 tools across core and all six modules.
 **Done when:** every module has its tools; the server ships with `pyproject.toml`, `Dockerfile` and compose as the spec lays out; every tool call is logged as JSONL with secret values redacted; the `forge_install` docstring no longer claims the module starts automatically; the docs warn that `network_mode: host` breaks under `userns-remap`.
 - [x] Design it (spec): `/architect MCP server`
-- [ ] Build it: `/develop MCP server`
-   - [ ] Packaging and server entry (`pyproject.toml`, `Dockerfile`, compose, `/health`)
-   - [ ] Module tools (smeltforge, watchforge, sparkforge, fluxforge, hearthforge, penforge)
-   - [ ] Audit log in `run_forge()` (TODO-004) and the `forge_install` docstring fix (TODO-003)
-   - [ ] `userns-remap` warning and preflight check (TODO-005)
-- [ ] Verify it: `/check verify MCP server`
-- [ ] Test it: `/test MCP server`
+- [x] Build it: `/develop MCP server`
+   - [x] Packaging and server entry (`pyproject.toml`, `Dockerfile`, compose, `/health`)
+   - [x] Module tools (smeltforge, watchforge, sparkforge, fluxforge, hearthforge, penforge)
+   - [x] Audit log in `run_forge()` (TODO-004) and the `forge_install` docstring fix (TODO-003)
+   - [x] `userns-remap` warning and fix (`userns_mode: host` in compose) (TODO-005)
+- [x] Verify it: `/check verify MCP server` (local server and Docker image: `/health` 200, bad Host 421, 61 tools across all 6 modules, audit log 0600 with the secret value redacted, `forge_install` docstring fixed, image exits 1 without forge)
+- [x] Test it: `/test MCP server` (38 tests pass; redaction, audit, Host guard mutants all red; the `sys.exit(1)` mutant is equivalent)
+- [x] Review it: `/check review MCP server` (`docs/reviews/review-2026-11-30-mcp-server.md`: fixed the missing `--yes` on `watchforge_delete` and `hearthforge_delete_dev`, and the healthcheck port; open minors: argv-only tool tests, audit line lost on a killed call, spec DX files not built. Merge after row 12: SparkForge tools need `forge sparkforge`)
+- [x] Document it: `/document MCP server` · skipped: `mcp-server/README.md` already covers run, connect, security, userns-remap and tools
 Spec 0002 · code in `mcp-server/`. Source: `docs/specs/0002-mcp-server/`, TODOS.md TODO-003, 004, 005
 
 ### 10. Build tooling (justfile)
